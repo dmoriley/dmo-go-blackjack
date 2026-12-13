@@ -9,7 +9,6 @@ import (
 )
 
 func main() {
-
 	user, err := user.Current()
 	if err != nil {
 		panic(err)
@@ -25,5 +24,6 @@ func main() {
                         |__/ 
 	`)
 	fmt.Printf("Welcome, don't be caught counting cards %s...\n", user.Username)
+	fmt.Printf("Type \".help\" for available commands\n")
 	game.Start(os.Stdin, os.Stdout)
 }
