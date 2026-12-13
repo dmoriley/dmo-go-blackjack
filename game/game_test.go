@@ -1,44 +1,53 @@
 package game
 
 import (
+	"testing"
+
 	"blackjack/card"
 	"blackjack/card/rank"
 	"blackjack/card/suit"
 	"blackjack/decks"
 	"blackjack/game/players"
 	"blackjack/game/utils"
-	"testing"
 )
 
+// helper functions
+
+// Create a new test card or fail immediately
+func mustNewCard(t *testing.T, suit string, rank string, value int, faceUp bool) *card.Card {
+	t.Helper()
+
+	c, err := card.NewCard(suit, rank, value, faceUp)
+	if err != nil {
+		t.Fatalf("failed to create card: %v", err)
+	}
+	return c
+}
+
 func TestTenCards(t *testing.T) {
-	jack, _ := card.NewCard(suit.Hearts, rank.Jack, 10, true)
-	queen, _ := card.NewCard(suit.Spades, rank.Queen, 10, true)
-	king, _ := card.NewCard(suit.Diamonds, rank.King, 10, true)
-
-	cards := []*card.Card{
-		jack,
-	}
-	want := 10
-	got := utils.CalcCardsTotal(cards)
-
-	if want != got {
-		t.Errorf("Card total wrong. Want = %d, got = %d", want, got)
-	}
-
-	cards = append(cards, queen)
-	want = 20
-	got = utils.CalcCardsTotal(cards)
-
-	if want != got {
-		t.Errorf("Card total wrong. Want = %d, got = %d", want, got)
+	cases := []struct {
+		name  string
+		cards []*card.Card
+		want  int
+	}{
+		{"Single ten card", []*card.Card{mustNewCard(t, suit.Hearts, rank.Jack, 10, true)}, 10},
+		{"Two ten card", []*card.Card{
+			mustNewCard(t, suit.Hearts, rank.Jack, 10, true),
+			mustNewCard(t, suit.Spades, rank.Queen, 10, true),
+		}, 20},
+		{"Three ten card", []*card.Card{
+			mustNewCard(t, suit.Hearts, rank.Jack, 10, true),
+			mustNewCard(t, suit.Spades, rank.Queen, 10, true),
+			mustNewCard(t, suit.Diamonds, rank.King, 10, true),
+		}, 30},
 	}
 
-	cards = append(cards, king)
-	want = 30
-	got = utils.CalcCardsTotal(cards)
-
-	if want != got {
-		t.Errorf("Card total wrong. Want = %d, got = %d", want, got)
+	for _, c := range cases {
+		t.Run(c.name, func(tt *testing.T) {
+			if got := utils.CalcCardsTotal(c.cards); got != c.want {
+				t.Fatalf("Card total wrong. Want = %d, got = %d", c.want, got)
+			}
+		})
 	}
 }
 

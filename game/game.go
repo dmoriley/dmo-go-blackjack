@@ -283,14 +283,13 @@ func (bj *Blackjack) PrintSplitRoundCards(round int) {
 }
 
 const (
-	// TODO: implement hint machanic that assess the cards on the table and spits out the
+	// TODO: implement hint mechanic that assess the cards on the table and spits out the
 	// recommended best move based on basic strategy
 	HINT   = "i"
 	HIT    = "h"
 	STAND  = "s"
 	DOUBLE = "d"
-	// TODO: implement
-	SPLIT = "l"
+	SPLIT  = "l"
 	// TODO: implement; early and late surrenders? Make it a config options at the beginning screen
 	SURRENDER = 'r'
 )
